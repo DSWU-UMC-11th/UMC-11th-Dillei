@@ -32,6 +32,11 @@ import '../view_models/movie_home_view_model.dart';
 import '../view_models/paged_movies_view_model.dart';
 import '../view_models/sign_up_view_model.dart';
 
+import '../data/services/app_info_service.dart';
+import '../screens/about_screen.dart';
+import '../view_models/about_view_model.dart';
+
+
 /// 인증 상태에 따른 화면 이동 규칙입니다. 상태만 읽고 판단하며 비동기 작업은 하지 않습니다.
 String? authRedirect(AuthStatus status, String location) {
   const publicPaths = {'/login', '/register'};
@@ -267,7 +272,7 @@ class AppRouter {
 
         // 영화 상세 화면: URL의 id를 기준으로 하고, extra는 있으면 재사용합니다.
         // 즐겨찾기 ViewModel을 MovieDetailLoader 바깥에서 제공합니다.
-        GoRoute(
+                GoRoute(
           path: '/movies/:movieId',
           builder: (context, state) {
             final id = int.tryParse(state.pathParameters['movieId'] ?? '');
@@ -302,6 +307,13 @@ class AppRouter {
               ),
             );
           },
+        ),
+        GoRoute(
+          path: '/my/about',
+          builder: (context, state) => ChangeNotifierProvider(
+            create: (_) => AboutViewModel(AppInfoService())..load(),
+            child: const AboutScreen(),
+          ),
         ),
       ],
     );

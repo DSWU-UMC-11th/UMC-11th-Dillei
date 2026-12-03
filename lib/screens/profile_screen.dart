@@ -36,6 +36,11 @@ class ProfileScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
+            tooltip: '앱 정보',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => context.push('/my/about'),
+            ),
+          IconButton(
             tooltip: '로그아웃',
             icon: const Icon(Icons.logout, color: AppColors.violet),
             // 이동은 직접 하지 않습니다. signedOut이 되면 Router가 /login으로 보냅니다.
